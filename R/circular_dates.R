@@ -44,36 +44,34 @@ dates_to_angles <- function(x){
   
   
   
-  class(circ_doy) <- c(class(circ_doy), "day_angle")
+  class(circ_doy) <-  "day_angle"
   
   return(circ_doy)
   
   }
 
 
-#' Calculate the circular median day of the year
+#' Convert angles to day-of-the-year
 #'
-#' Computes the circular median of a vector of angles representing days of the
-#' year and converts the result back to a day-of-year value.
-#'
-#' Internally, the number of days representing a complete cycle faults to 366,
+#' Converts vector of angles created with the function dates_to_angles back to  
+#' day-of-the-year. Internally, the number of days representing a complete cycle defaults to 366,
 #' allowing a position for the extra day within leap years.
 #'
 #' @param x A \code{\link[circular:circular]{circular}} object, typically
 #'   produced by \code{\link{dates_to_angles}}.
 #'
-#' @return An integer giving the median day of the year.
+#' @return A vector of doy as \code{numeric}
 #'
 #' @examples
 #' dates <- as.Date(c("2020-12-30", "2021-01-02"))
 #' angles <- dates_to_angles(dates)
-#' median_circ_days(angles)
+#' doy <- angles_to_doy(angles)
 #'
 #' @export
 
 
 
-median_circ_days <- function(
+angles_to_doy <- function(
     x){
 
   days_in_a_year = 366
@@ -81,26 +79,22 @@ median_circ_days <- function(
   
   if(!"day_angle" %in% class(x)){stop("input needs to be created with the dates_to_angles function")}
   
-   class(x) <- setdiff(class(x), "median_angle")
+   class(x) <- setdiff(class(x), "day_angle")
   
-  # Median angle
+
   
+  #  angles to  doy
   
-  median_angle <- circular::median.circular(x)
-  
-  
-  #  Median back to date (doy)
-  
-  median_date <- as.numeric(median_angle) * (days_in_a_year / 360)
-  median_date <- round(median_date) %% days_in_a_year
+  doy <- as.numeric(x) * (days_in_a_year / 360)
+  doy <- round(doy) %% days_in_a_year
   
   # Values with angle 0 gets assigned the value of the last day of the year instead
   # Important because a median of 31 December will result in a 0
   
-  median_date[median_date == 0] <- days_in_a_year
+  doy[doy == 0] <- days_in_a_year
 
   
-  return(median_date)}
+  return(doy)}
   
   
 
