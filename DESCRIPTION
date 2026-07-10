@@ -1,0 +1,19 @@
+Package: timecalcs
+Type: Package
+Title: helper functions for time and date calculations
+Version: 0.1.0
+Authors@R: c(
+    person(
+      "Marcelo", "Segall",
+      email = "marcelosegall@gmail.com",
+      role = c("aut", "cre")
+    )
+  )
+Description: Some time and date-related functions for my projects. Feel free to use.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Imports:
+    circular,
+    lubridate
+RoxygenNote: 7.3.3
