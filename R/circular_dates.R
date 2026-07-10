@@ -42,7 +42,13 @@ dates_to_angles <- function(x){
     rotation  = "clock",
     modulo = "2pi")
   
-  return(circ_doy)}
+  
+  
+  class(circ_doy) <- c(class(circ_doy), "day_angle")
+  
+  return(circ_doy)
+  
+  }
 
 
 #' Calculate the circular median day of the year
@@ -72,6 +78,11 @@ median_circ_days <- function(
 
   days_in_a_year = 366
   
+  
+  if(!"day_angle" %in% class(x)){stop("input needs to be created with the dates_to_angles function")}
+  
+   class(x) <- setdiff(class(x), "median_angle")
+  
   # Median angle
   
   
@@ -87,6 +98,7 @@ median_circ_days <- function(
   # Important because a median of 31 December will result in a 0
   
   median_date[median_date == 0] <- days_in_a_year
+
   
   return(median_date)}
   
@@ -129,6 +141,9 @@ plot_circ_dates <- function(angle_days,
                                 median = TRUE,
                                 point_col = "steelblue",
                                 median_col = "red"){
+  
+  if(!"day_angle" %in% class(angle_days)){stop("input needs to be created with the dates_to_angles function")}
+  
   
   days_in_a_year = 366
    
