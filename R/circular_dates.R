@@ -165,8 +165,8 @@ plot_circ_dates <- function(angle_days,
   
   # Input validity check
   
-  if (!is_day_angle(x)) {
-    stop("`x` must be a circular object in degrees, clockwise, zero-aligned, ",
+  if (!is_day_angle(angle_days)) {
+    stop("`angle_days` must be a circular object in degrees, clockwise, zero-aligned, ",
          "modulo '2pi', typically one created with dates_to_angles().")}
   
    
