@@ -2,4 +2,5 @@
 
 export(angles_to_doy)
 export(dates_to_angles)
+export(is_day_angle)
 export(plot_circ_dates)

@@ -44,12 +44,34 @@ dates_to_angles <- function(x){
   
   
   
-  class(circ_doy) <-  "day_angle"
-  
   return(circ_doy)
   
   }
 
+
+
+
+#' Check whether an object is a valid day-angle circular object
+#'
+#' Validates properties required for a circular object to be
+#' safely convertible back to day-of-year via angles_to_doy(): 
+#' units, modulo (scale), but also zero and rotation
+#'
+#' @param x Object to check.
+#' @return logical(1)
+#' @export
+is_day_angle <- function(x) {
+  
+  if (!inherits(x, "circular")) return(FALSE)
+  
+  cp <- circular::circularp(x)
+  if (is.null(cp)) return(FALSE)
+  
+  isTRUE(cp$units    == "degrees") &&
+    isTRUE(cp$modulo   == "2pi")     &&
+    isTRUE(cp$rotation == "clock")   &&
+    isTRUE(cp$zero     == 0)
+}
 
 #' Convert angles to day-of-the-year
 #'
@@ -69,19 +91,18 @@ dates_to_angles <- function(x){
 #'
 #' @export
 
-
-
 angles_to_doy <- function(
     x){
 
   days_in_a_year = 366
   
   
-  if(!"day_angle" %in% class(x)){stop("input needs to be created with the dates_to_angles function")}
+  # Input validity check
   
-   class(x) <- setdiff(class(x), "day_angle")
+  if (!is_day_angle(x)) {
+    stop("`x` must be a circular object in degrees, clockwise, zero-aligned, ",
+         "modulo '2pi', typically one created with dates_to_angles().")}
   
-
   
   #  angles to  doy
   
@@ -136,10 +157,18 @@ plot_circ_dates <- function(angle_days,
                                 point_col = "steelblue",
                                 median_col = "red"){
   
-  if(!"day_angle" %in% class(angle_days)){stop("input needs to be created with the dates_to_angles function")}
+
   
   
   days_in_a_year = 366
+  
+  
+  # Input validity check
+  
+  if (!is_day_angle(x)) {
+    stop("`x` must be a circular object in degrees, clockwise, zero-aligned, ",
+         "modulo '2pi', typically one created with dates_to_angles().")}
+  
    
   
   # Angles for the first day of each month, on the same year-0 template,
